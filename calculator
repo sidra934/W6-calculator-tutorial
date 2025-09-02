@@ -1,0 +1,61 @@
+from tkinter import*
+
+window = Tk()
+
+def add() :
+    num1 = eval(FirstNumber.get())
+    num2 = eval(SecondNumber.get())
+    sum = num1 + num2
+    ThirdNumber.set("Sum: " + str(sum))
+
+def subtract() :
+    num1 = eval (FirstNumber.get())
+    num2 = eval (SecondNumber.get())
+    difference = num1 - num2
+    ThirdNumber.set("difference: " + str(difference))
+
+
+def multiply() :
+    num1 = eval(FirstNumber.get())
+    num2 = eval(SecondNumber.get())
+    product = num1 * num2
+    ThirdNumber.set("product: " + str(product))
+
+window.title = ("my first calculator")
+
+myFirstLabel = Label(window, text = "first \nNumber: ")
+myFirstLabel.grid(row=0, column=0)
+
+mySecondLabel = Label(window, text = "second \nNumber: ")
+mySecondLabel.grid(row=0, column=2)
+
+
+FirstNumber = StringVar()
+FirstEntry = Entry(window, width = 5, textvariable = FirstNumber)
+FirstEntry.grid(row=1, column=0)
+
+
+SecondNumber = StringVar()
+SecondEntry = Entry(window, width = 3, textvariable = SecondNumber)
+SecondEntry.grid(row=1, column=2)
+
+# adding entry that prints the result
+
+ThirdNumber = StringVar()
+ThirdEntry = Entry(window, state = "readonly", width = 20, textvariable = ThirdNumber)
+ThirdEntry.grid(row=3, column=0, columnspan = 3, padx=40, pady = 5)
+
+
+#adding buttons
+btnAdd = Button(window, text="+", width = 3, command = add)
+btnAdd.grid(row = 0, column = 1, padx = 15)
+
+btnSubtract = Button(window, text="-", width = 3, command = subtract)
+btnSubtract.grid(row = 1, column = 1, padx = 15)
+
+btnMultiply = Button(window, text="x", width = 3, command = multiply)
+btnMultiply.grid(row = 2, column = 1, padx = 15)
+
+
+
+
